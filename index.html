@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d0e">
+  <title>Kōenji in Unreal Engine · Regi Ellis</title>
+  <meta name="author" content="Regi Ellis">
+  <meta name="description" content="Walk Tokyo’s Kōenji Station one evening in 2026, take the stairs down to the street, and be there when a black hole opens over the town. An Unreal Engine 5.9 experiment by Regi Ellis.">
+  <meta property="og:title" content="Kōenji in Unreal Engine">
+  <meta property="og:description" content="An evening walk through a Tokyo station, a black hole, and the same place a hundred years later.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://regiellis.github.io/koenji-ue/">
+  <meta property="og:image" content="https://regiellis.github.io/koenji-ue/media/plaza-1280.webp">
+  <meta property="og:image:alt" content="The red arch over the shopping lane at Kōenji, seen across the plaza.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://regiellis.github.io/koenji-ue/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20x=%221.5%22%20y=%221.5%22%20width=%2229%22%20height=%2229%22%20rx=%225%22%20fill=%22%23101316%22%20stroke=%22%23ff903f%22%20stroke-width=%223%22/%3E%3Cg%20fill=%22%23fff9ed%22%20font-family=%22Arial,sans-serif%22%20text-anchor=%22middle%22%20font-weight=%22bold%22%3E%3Ctext%20x=%2216%22%20y=%2213%22%20font-size=%2211%22%3EJC%3C/text%3E%3Ctext%20x=%2216%22%20y=%2227%22%20font-size=%2216%22%3E07%3C/text%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="page.css">
+  <script defer src="page.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#platform">Skip to the platform</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="sign" href="#top" aria-label="Kōenji, back to the top">
+      <span class="badge">JC<b>07</b></span>
+      <span lang="ja">高円寺</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="route">
+        <li><a href="#platform">Platform</a></li>
+        <li><a href="#street">Street</a></li>
+        <li><a href="#hole">Black hole</a></li>
+        <li><a href="#later">2126</a></li>
+        <li><a href="#making">Making of</a></li>
+        <li><a href="#run">Run it</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="film">
+      <video src="media/arrival.mp4" poster="media/arrival.webp" muted loop playsinline preload="metadata" width="1920" height="804" aria-label="A train pulls in beside the platform in the evening sun."></video>
+      <button class="pause" type="button" data-name="the train" hidden></button>
+    </div>
+    <div class="wrap title">
+      <h1>Kōenji</h1>
+      <div>
+        <p>Walk a Tokyo station one evening in 2026. Take the stairs down to the street, or wait for the next train. When it brakes, the lights fail and a black hole opens over the town. After that, it’s 2126.</p>
+        <p class="by">An Unreal Engine 5.9 experiment by <a href="https://regiellis.com/">Regi Ellis</a> at <a href="https://playlogic.io/">Playlogic</a></p>
+      </div>
+      <div class="go">
+        <a class="button" href="#hole">See the black hole</a>
+        <a class="button plain" href="#run">Run the demo</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="platform" aria-labelledby="platform-title">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="platform-title">Third time on this platform</h2>
+        <div>
+          <p><a href="https://norio.github.io/tokyo-platform/">norio built this station in Three.js</a>. I rebuilt it <a href="https://regiellis.github.io/koenji/">in Bevy</a> to learn about rendering, and this is my second go, in Unreal.</p>
+          <p>The plan is still norio’s: a gate every five metres, a column every eight, the seats in the same place. Everything standing on it I modelled again, close enough to read the labels.</p>
+        </div>
+      </div>
+      <div class="trio">
+        <figure>
+          <a class="photo" href="media/seats-three.webp"><img src="media/seats-three.webp" width="1200" height="676" loading="lazy" alt="Orange seats on an evenly lit platform, in the browser version."></a>
+          <figcaption>Three.js, by norio</figcaption>
+        </figure>
+        <figure>
+          <a class="photo" href="media/seats-bevy.webp"><img src="media/seats-bevy.webp" width="1200" height="676" loading="lazy" alt="The same seats with warm light bouncing onto the paving, in Bevy."></a>
+          <figcaption>Bevy</figcaption>
+        </figure>
+        <figure>
+          <a class="photo" href="media/seats-unreal.webp"><img src="media/seats-unreal.webp" width="1200" height="676" loading="lazy" alt="The same seats in Unreal, with moulded shells, metal arms and worn concrete below."></a>
+          <figcaption>Unreal</figcaption>
+        </figure>
+      </div>
+    </div>
+    <figure class="wide">
+      <a class="photo" href="media/train-2560.webp"><img src="media/train-1280.webp" srcset="media/train-1280.webp 1280w, media/train-2560.webp 2560w" sizes="100vw" width="2560" height="1071" loading="lazy" alt="A train to Tokyo stands with its doors open behind the platform gates, its red seats and hanging straps visible inside."></a>
+      <figcaption>The platform gates open before the train’s doors do, and close after them.</figcaption>
+    </figure>
+    <div class="wrap uneven">
+      <figure>
+        <a class="photo" href="media/board-2560.webp"><img src="media/board-1280.webp" srcset="media/board-1280.webp 1280w, media/board-2560.webp 2560w" sizes="(max-width: 820px) 92vw, 55vw" width="2560" height="1071" loading="lazy" alt="A departure board lists the 17:26 to Takao and the 17:32 to Ome, beside a station clock."></a>
+        <figcaption>One timetable runs the trains, the boards, the signals and the platform clocks, so they always agree.</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="media/label-2560.webp"><img src="media/label-1280.webp" srcset="media/label-1280.webp 1280w, media/label-2560.webp 2560w" sizes="(max-width: 820px) 92vw, 37vw" width="2560" height="1071" loading="lazy" alt="A warning label on a platform gate, sharp enough to read in Japanese and English."></a>
+        <figcaption>The signs and labels are redrawn from norio’s at four times the size.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="street" aria-labelledby="street-title">
+    <figure class="wide">
+      <video src="media/walk.mp4" poster="media/walk.webp" muted loop playsinline preload="metadata" width="1920" height="804" aria-label="Walking across the street towards the arch over the shopping lane."></video>
+      <button class="pause" type="button" data-name="the walk" hidden></button>
+    </figure>
+    <div class="wrap lead">
+      <h2 id="street-title">Down the stairs</h2>
+      <div>
+        <p>In the Bevy version you never leave the platform. Here you can. The view fades for a moment on the stairs, and you come out on the pavement below the tracks.</p>
+        <p>Cross the plaza and the shopping lane starts under the arch. Traffic runs on both main streets. Stand in the road and the cars will stop for you.</p>
+      </div>
+    </div>
+    <div class="wrap beside">
+      <figure>
+        <a class="photo" href="media/lane-2560.webp"><img src="media/lane-1280.webp" srcset="media/lane-1280.webp 1280w, media/lane-2560.webp 2560w" sizes="(max-width: 820px) 92vw, 60vw" width="2560" height="1071" loading="lazy" alt="Lanterns, awnings and shop signs line both sides of the narrow lane, with a bookshop at its far end."></a>
+        <figcaption>Halfway up the lane, facing the bookshop.</figcaption>
+      </figure>
+      <div>
+        <h3>A lane I bought, a town I built</h3>
+        <p>The ten buildings along the lane come from BigMediumSmall’s Tokyo Back Alley kit. They’re lovely, and they made everything I’d put around them look plain.</p>
+        <p>So the rest had to catch up. The bookshop at the end, both main streets and the roofs you see from the platform are my own models.</p>
+      </div>
+    </div>
+    <div class="wrap uneven">
+      <figure>
+        <a class="photo" href="media/road-2560.webp"><img src="media/road-1280.webp" srcset="media/road-1280.webp 1280w, media/road-2560.webp 2560w" sizes="(max-width: 820px) 92vw, 55vw" width="2560" height="1071" loading="lazy" alt="A two-lane road beside the railway viaduct, with a noodle shop, street trees and cars waiting at a crossing."></a>
+        <figcaption>The road along the viaduct.</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="media/arch-2560.webp"><img src="media/arch-1280.webp" srcset="media/arch-1280.webp 1280w, media/arch-2560.webp 2560w" sizes="(max-width: 820px) 92vw, 37vw" width="2560" height="1071" loading="lazy" alt="Looking back down the lane to the arch, with the station lit behind it."></a>
+        <figcaption>Looking back at the station.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="hole" class="hole" aria-labelledby="hole-title">
+    <div class="wrap head">
+      <h2 id="hole-title">The 17:25 to Tokyo</h2>
+      <p>The first train to Tokyo brings the black hole with it, once each walk. From the brakes to the year 2126 takes under twenty seconds. Scroll through it here at your own speed, or <a href="media/event.mp4">watch it at full speed</a>.</p>
+    </div>
+    <div class="scrub" id="scrub" data-frames="139">
+      <div class="stage">
+        <canvas role="img" aria-label="The view from the platform, moving from the evening train through the blackout and the black hole to 2126." width="1600" height="668"></canvas>
+        <div class="beats">
+          <div class="run-bar"></div>
+          <ol class="wrap">
+          <li data-from="0"><img src="media/hole-1-1280.webp" width="1280" height="534" loading="lazy" alt="A train slows beside the drinks machines while paper lifts off the ground."><time>0.0 s</time><h3>The train brakes</h3><p>Tickets and newspapers start to lift off the platform as it slows.</p></li>
+          <li data-from="23"><img src="media/hole-2-1280.webp" width="1280" height="534" loading="lazy" alt="The platform blurs into darkness as the camera turns to the sky."><time>4.1 s</time><h3>The power goes</h3><p>The lights fail where you’re standing first, then all the way down the platform.</p></li>
+          <li data-from="33"><img src="media/hole-3-1280.webp" width="1280" height="534" loading="lazy" alt="A bright spark with broken arcs of light around it in a black sky."><time>5.1 s</time><h3>Something in the sky</h3><p>A ring of light crosses it, then a spark.</p></li>
+          <li data-from="48"><img src="media/hole-4-1280.webp" width="1280" height="534" loading="lazy" alt="A black hole with a bright swirling disc hangs over the rooftops as newspaper flies towards it."><time>6.6 s</time><h3>It opens</h3><p>Light bends around the hole, and every loose page on the platform heads for it.</p></li>
+          <li data-from="77"><img src="media/hole-5-1280.webp" width="1280" height="534" loading="lazy" alt="A ring of light sweeps outwards and bends the rooftops."><time>12.6 s</time><h3>It closes</h3><p>A last wave bends the whole view as it passes you, rooftops and all.</p></li>
+          <li data-from="103"><img src="media/hole-6-1280.webp" width="1280" height="534" loading="lazy" alt="Green trees show through the dark platform as it burns away."><time>15.2 s</time><h3>The year goes</h3><p>The picture freezes and burns away from the horizon. Behind it is the same platform in 2126.</p></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <div class="wrap lead">
+      <h3>How it holds together</h3>
+      <div>
+        <p>The black hole slows the station’s own clock. The trains, the boards and the cars all read that clock, so everything stops with it.</p>
+        <p>The sky light sees the hole too, which is why the roof and the gates pick up its colour. Your eyes get a moment of near darkness first, then open by 2.3 stops once there’s something to see by.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="later" aria-labelledby="later-title">
+    <div class="wrap head">
+      <h2 id="later-title">A hundred years without a train</h2>
+      <div>
+        <p>Drag across the picture to change the year. What’s still standing in 2126 is the same station with rust, dirt and moss laid over it. Where something gave way, I modelled the wreck.</p>
+        <p>In the demo, press <kbd>T</kbd> to do this wherever you’re standing.</p>
+      </div>
+    </div>
+    <div>
+      <div class="years" id="years">
+        <img class="back" src="media/start-2126-1280.webp" srcset="media/start-2126-1280.webp 1280w, media/start-2126-2560.webp 2560w" sizes="100vw" width="2560" height="1440" loading="lazy" alt="Grass covers the platform and the drinks machines stand gutted under a broken roof.">
+        <img class="over" src="media/start-2026-1280.webp" srcset="media/start-2026-1280.webp 1280w, media/start-2026-2560.webp 2560w" sizes="100vw" width="2560" height="1440" loading="lazy" alt="Evening sun falls along the platform past two drinks machines.">
+        <div class="cut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></div>
+        <span class="year left">2026</span><span class="year right">2126</span>
+        <input type="range" min="0" max="100" value="50" aria-label="How much of 2026 to show over 2126">
+      </div>
+      <div class="wrap places" id="places" role="group" aria-label="Where to stand" hidden>
+        <button type="button" data-place="start" aria-pressed="true" data-over="Evening sun falls along the platform past two drinks machines." data-back="Grass covers the platform and the drinks machines stand gutted under a broken roof.">Platform</button>
+        <button type="button" data-place="seats" aria-pressed="false" data-over="A row of orange seats with an umbrella left hanging on one." data-back="The seats have faded and ferns grow around them. The umbrella is still there.">Seats</button>
+        <button type="button" data-place="board" aria-pressed="false" data-over="A lit departure board and a clock under the roof." data-back="The board is dark and the roof above it is open to the sky.">Departure board</button>
+        <button type="button" data-place="back" aria-pressed="false" data-over="The far end of the platform, with the exit sign above the stairs." data-back="Moss and climbers cover the far end. An abandoned train stands behind.">Far end</button>
+        <button type="button" data-place="plaza" aria-pressed="false" data-over="The arch over the shopping lane." data-back="A wood has grown where the plaza was.">Plaza</button>
+      </div>
+    </div>
+    <figure class="wide">
+      <video src="media/summer.mp4" poster="media/summer.webp" muted loop playsinline preload="metadata" width="1920" height="804" aria-label="Leaves and grass move in the wind around the overgrown seats."></video>
+      <button class="pause" type="button" data-name="the wind" hidden></button>
+    </figure>
+    <div class="wrap lead">
+      <h3>Both years are always there</h3>
+      <div>
+        <p>2126 sits 20 km east of 2026 in the same world. Crossing over never loads anything. The game keeps the last frame and its depth, moves you, then sweeps the old picture away from the horizon towards you.</p>
+        <p>The later year has 600 trees and 9,109 smaller plants. I grew the trees inside Unreal, and each one is a trunk carrying thousands of separate twigs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="making" aria-labelledby="making-title">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="making-title">How to tile a wall</h2>
+        <div>
+          <p>A repeating photo of tiles looks fine from the platform and falls apart from the pavement. I wanted walls you could walk up to.</p>
+          <p>Image models can paint good tiles, but they lose count. Ask for a wall and one row comes out squashed. So I draw the layout first and have the model paint over it.</p>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><a class="photo" href="media/tile-layout.webp"><img src="media/tile-layout.webp" width="900" height="900" loading="lazy" alt="A plain grey drawing of tiles, seven across and twenty up."></a><div><b>Draw it</b> A script draws the joints and gives each tile its own grey.</div></li>
+        <li><a class="photo" href="media/tile-paint.webp"><img src="media/tile-paint.webp" width="900" height="900" loading="lazy" alt="The same layout painted as glazed tiles with grout between them."></a><div><b>Paint it</b> Qwen Image 2.1 turns the drawing into tile and grout, kept pale so I can colour it later.</div></li>
+        <li><a class="photo" href="media/tile-normal.webp"><img src="media/tile-normal.webp" width="900" height="900" loading="lazy" alt="The tiles as a purple and blue map of which way each point faces."></a><div><b>Split it</b> Two more models work out the bumps and the shine.</div></li>
+        <li><a class="photo" href="media/tile-wall.webp"><img src="media/tile-wall.webp" width="900" height="900" loading="lazy" alt="The finished buff tiles beside the bookshop’s doorway, meeting a wall of slate ones."></a><div><b>Hang it</b> Blender lays the courses level round the building.</div></li>
+      </ol>
+    </div>
+    <div class="wrap lead">
+      <h3>Wear goes where hands go</h3>
+      <div>
+        <p>Every model comes out of a Blender script, so I can change one number and build the station again. The script also paints each mesh with its worn edges and the corners where dirt gathers.</p>
+        <p>In Unreal, those marks decide where paint chips and grime settles. In 2126 the moss reads the same marks and starts in the damp corners.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <dl class="count">
+        <div><dt>models from Blender</dt><dd>419</dd></div>
+        <div><dt>triangles between them</dt><dd>11.5 million</dd></div>
+        <div><dt>surfaces, each with an aged twin</dt><dd>92</dd></div>
+        <div><dt>signs, posters and labels</dt><dd>114</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="run" aria-labelledby="run-title">
+    <div class="wrap lead">
+      <h2 id="run-title">Run the demo</h2>
+      <div>
+        <p>Open the exe and click to start walking. Stay near the front of the platform for the first train.</p>
+        <p class="caution">You’ll need Windows and a recent NVIDIA RTX card. I’ve only run it on an RTX 4090, so I can’t promise how it does on yours. It’s an experiment, not a game, and there’s no support.</p>
+        <a class="button" id="download" href="https://playlogic-games.itch.io/koenji-ue">Get it on itch.io</a>
+        <p class="quiet">Free, for Windows, about 7 GB.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <figure>
+        <a class="photo" href="media/settings-2560.webp"><img src="media/settings-1280.webp" srcset="media/settings-1280.webp 1280w, media/settings-2560.webp 2560w" sizes="92vw" width="2560" height="1440" loading="lazy" alt="The settings screen, with graphics choices on the left and the live platform on the right."></a>
+        <figcaption>The station keeps running behind the settings, so you can judge a change as you make it.</figcaption>
+      </figure>
+    </div>
+    <div class="wrap halves">
+      <div>
+        <h3>Controls</h3>
+        <dl class="keys">
+          <div><dt>Walk</dt><dd><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dd></div>
+          <div><dt>Look around</dt><dd>Mouse</dd></div>
+          <div><dt>Walk faster</dt><dd><kbd>Shift</kbd></dd></div>
+          <div><dt>Crouch</dt><dd><kbd>C</kbd></dd></div>
+          <div><dt>Change year</dt><dd><kbd>T</kbd></dd></div>
+          <div><dt>Black hole</dt><dd><kbd>H</kbd></dd></div>
+          <div><dt>Next train</dt><dd><kbd>N</kbd></dd></div>
+          <div><dt>Film or wide view</dt><dd><kbd>F</kbd></dd></div>
+          <div><dt>Restart</dt><dd><kbd>R</kbd></dd></div>
+          <div><dt>Mute</dt><dd><kbd>M</kbd></dd></div>
+          <div><dt>Frame rate</dt><dd><kbd>P</kbd></dd></div>
+          <div><dt>Settings</dt><dd><kbd>Tab</kbd></dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>On an RTX 4090</h3>
+        <table>
+          <thead><tr><th scope="col">Picture</th><th scope="col">Frame</th><th scope="col">Rate</th></tr></thead>
+          <tbody>
+            <tr><td>1920 × 1080, through the black hole</td><td>10.6 ms</td><td>94 fps</td></tr>
+            <tr><td>3840 × 2131, on the platform</td><td>17.3 ms</td><td>58 fps</td></tr>
+          </tbody>
+        </table>
+        <p class="quiet" style="margin-top:.8rem">Averages from the finished exe on 22 December 2026, at Epic quality with DLSS on Quality and frame generation off. The longest single frame in the first run was 67 ms.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="halves">
+      <p>The station’s plan, its signs and the whole idea come from norio’s <a href="https://github.com/norio/tokyo-platform">tokyo-platform</a> (MIT). The shopping lane is BigMediumSmall’s Tokyo Back Alley kit. Close-up surfaces started as <a href="https://polyhaven.com">Poly Haven</a> scans (CC0). The sounds were made for the Bevy version with ElevenLabs.</p>
+      <p>Wall, roof and wood textures were painted by Qwen Image 2.1 and split into maps with Qwen-Image-Edit and Marigold. Apart from the Three.js and Bevy seats, every picture and clip here was captured from the Unreal demo and hasn’t been retouched.</p>
+    </div>
+    <div class="end quiet">
+      <span>Unreal Engine is a trademark of Epic Games. Set in Besley, Barlow and Noto Sans JP (SIL Open Font License).</span>
+      <a href="#top">Back to the top</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="viewer" aria-label="Picture">
+  <img src="data:," alt="">
+  <div class="under">
+    <p aria-live="polite"></p>
+    <button type="button" id="before" aria-label="Previous picture"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+    <button type="button" id="after" aria-label="Next picture"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    <button type="button" id="close" aria-label="Close" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </div>
+</dialog>
+</body>
+</html>
