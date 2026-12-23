@@ -192,6 +192,7 @@ dialog img { width: 100%; height: 100%; object-fit: contain; }
   :root { --bar: 58px; }
   .sign [lang] { display: none; }
   .bar .wrap { width: 100%; padding-left: 1rem; gap: .75rem; }
+  .bar nav { min-width: 0; }
   .route { overflow-x: auto; scrollbar-width: none; padding-right: 1rem; }
   .badge { width: 38px; height: 38px; font-size: 11px; }
   .badge b { font-size: 15px; }
